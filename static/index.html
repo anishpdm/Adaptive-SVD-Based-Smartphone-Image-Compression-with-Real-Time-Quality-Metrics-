@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adaptive SVD Compressor (Flask)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 p-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow p-6">
+      <h1 class="text-2xl font-semibold mb-4">Adaptive SVD Compressor</h1>
+      <p class="text-sm text-gray-600 mb-4">Upload a smartphone image and preview adaptive SVD compression with real-time SSIM &amp; PSNR.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="col-span-2">
+          <div class="mb-3">
+            <input id="fileInput" type="file" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700" />
+          </div>
+
+          <div class="flex items-center gap-3 mb-3">
+            <label class="flex items-center gap-2">
+              <input type="radio" name="mode" value="adaptive" checked class="h-4 w-4" /> <span>Adaptive</span>
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="radio" name="mode" value="fixed" class="h-4 w-4" /> <span>Fixed k</span>
+            </label>
+            <input id="kFixed" type="number" min="1" value="20" class="ml-2 w-28 p-1 border rounded" />
+            <label class="ml-4">Target ratio (adaptive):</label>
+            <input id="targetRatio" type="number" step="0.01" value="0.08" class="w-28 p-1 border rounded ml-2" />
+          </div>
+
+          <div class="flex gap-3 mb-4">
+            <button id="compressBtn" class="px-4 py-2 bg-indigo-600 text-white rounded">Compress</button>
+            <a id="downloadBtn" class="px-4 py-2 bg-green-600 text-white rounded hidden">Download Compressed</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h3 class="text-sm font-medium mb-2">Original</h3>
+              <div class="border p-2 bg-gray-50">
+                <img id="origPreview" src="" alt="original" class="w-full object-contain" />
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium mb-2">Reconstructed</h3>
+              <div class="border p-2 bg-gray-50">
+                <img id="reconPreview" src="" alt="reconstructed" class="w-full object-contain" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="bg-gray-50 p-3 rounded">
+            <h3 class="font-semibold">Metrics</h3>
+            <div class="mt-2 text-sm text-gray-700">
+              <div>k per channel: <span id="kPer"></span></div>
+              <div>PSNR (mean): <span id="psnrMean"></span></div>
+              <div>SSIM (mean): <span id="ssimMean"></span></div>
+              <div>Saved: <span id="savedInfo"></span></div>
+            </div>
+          </div>
+
+          <div class="mt-4 bg-white p-3 rounded shadow-sm">
+            <h4 class="font-medium mb-2">Tips</h4>
+            <ul class="text-sm text-gray-600 list-disc ml-5">
+              <li>Adaptive mode preserves detailed regions by increasing k.</li>
+              <li>Try lowering target ratio to save more storage at cost of fidelity.</li>
+              <li>Use fixed mode to test exact k values.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
